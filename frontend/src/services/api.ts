@@ -707,8 +707,12 @@ export const businessInsightsService = {
 };
 
 export const chatService = {
-  sendMessage: async (message: string, userId?: string | number): Promise<ChatbotResponse> => {
-    const res = await api.post('/chat', { message, userId });
+  sendMessage: async (
+    message: string,
+    userId?: string | number,
+    history?: { role: string; content: string }[]
+  ): Promise<ChatbotResponse> => {
+    const res = await api.post('/chat', { message, userId, history });
     return res.data;
   }
 };

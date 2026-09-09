@@ -126,8 +126,12 @@ export const SakthiChatbot: React.FC = () => {
     setLoading(true);
 
     try {
-      // 2. Call backend chatbot API
-      const res = await chatService.sendMessage(text, user?.id);
+      // 2. Call backend chatbot API with conversation history context
+      const historyPayload = messages.slice(-8).map((m) => ({
+        role: m.sender === 'user' ? 'user' : 'assistant',
+        content: m.text,
+      }));
+      const res = await chatService.sendMessage(text, user?.id, historyPayload);
 
       // 3. Check for automatic cart action returned from backend
       if (res.actions && res.actions.length > 0) {
@@ -153,6 +157,7 @@ export const SakthiChatbot: React.FC = () => {
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         products: res.products,
         orders: res.orders,
+        recipe: res.recipe,
         actions: res.actions,
         suggestions: res.suggestions
       };

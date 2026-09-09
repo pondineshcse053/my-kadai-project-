@@ -3,6 +3,7 @@ import { Bot, User, RotateCcw, ShoppingBag, ArrowRight, Volume2, VolumeX } from 
 import { ChatMessageUI, ChatProductItem } from '../../../types';
 import { ProductChatCard } from './ProductChatCard';
 import { OrderStatusCard } from './OrderStatusCard';
+import { RecipeIngredientCard } from './RecipeIngredientCard';
 import { Link } from 'react-router-dom';
 
 interface ChatMessageProps {
@@ -148,6 +149,16 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({
               }
               return null;
             })}
+          </div>
+        )}
+
+        {/* Embedded Recipe Card */}
+        {message.recipe && (
+          <div className="w-full mt-2">
+            <RecipeIngredientCard
+              recipe={message.recipe}
+              onAddToCart={onAddToCart}
+            />
           </div>
         )}
 

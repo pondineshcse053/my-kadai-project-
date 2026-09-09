@@ -122,6 +122,24 @@ def run_tests():
     assert "information is currently not available" in res.reply.lower() or "மன்னிக்கவும்" in res.reply
     print("✓ Unavailable product fallback rule verified")
 
+    # Test 13: Recipe Assistant Engine: "Sambar recipe eppadi seiyanum?"
+    chat_in = chatbot.ChatRequest(message="Sambar recipe eppadi seiyanum?")
+    res = chatbot.chat_with_sakthi_ai(chat_in=chat_in, request=req, db=db)
+    print(f"[Recipe Q: 'Sambar recipe eppadi seiyanum?'] -> Recipe: {res.recipe.recipe_name if res.recipe else 'None'}")
+    assert res.recipe is not None, "Expected structured recipe in response"
+    assert len(res.recipe.ingredients) >= 3, "Expected at least 3 recipe ingredients"
+    assert res.recipe.total_cost > 0, "Expected non-zero recipe cost"
+    assert res.recipe.available_items_count > 0, "Expected available items in store"
+    print(f"✓ Recipe Assistant verified: {res.recipe.recipe_name} with {len(res.recipe.ingredients)} ingredients, total ₹{res.recipe.total_cost}")
+
+    # Test 14: Product Comparison Engine: "Compare ponni and basmati"
+    chat_in = chatbot.ChatRequest(message="Compare ponni and basmati")
+    res = chatbot.chat_with_sakthi_ai(chat_in=chat_in, request=req, db=db)
+    print(f"[Comparison Q: 'Compare ponni and basmati'] -> Reply: {res.reply[:120]}...")
+    assert len(res.products) >= 2, "Expected at least 2 products for comparison"
+    assert "ponni" in res.reply.lower() and "basmati" in res.reply.lower()
+    print("✓ Product Comparison verified")
+
     print("\n=== 3. Testing Cart Integration ('Add 2 kg rice to cart') ===")
     chat_in = chatbot.ChatRequest(message="Add 2 kg rice to cart")
     res = chatbot.chat_with_sakthi_ai(chat_in=chat_in, request=req, db=db)

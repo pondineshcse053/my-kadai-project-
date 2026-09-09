@@ -943,6 +943,28 @@ export interface ChatOrderItem {
   items_summary: string[];
 }
 
+export interface RecipeIngredientItem {
+  name: string;
+  quantity?: string;
+  product_id?: number;
+  product_name?: string;
+  price?: number;
+  unit?: string;
+  is_available: boolean;
+  image_url?: string;
+}
+
+export interface ChatRecipeItem {
+  recipe_name: string;
+  dish_name_tamil?: string;
+  servings?: string;
+  prep_time?: string;
+  ingredients: RecipeIngredientItem[];
+  instructions?: string[];
+  total_cost: number;
+  available_items_count: number;
+}
+
 export interface ChatAction {
   type: string; // 'ADD_TO_CART' | 'NAVIGATE' | 'VIEW_OFFERS' | 'CONTACT_STORE' | 'TRACK_ORDER'
   product_id?: number;
@@ -957,6 +979,7 @@ export interface ChatbotResponse {
   reply: string;
   products: ChatProductItem[];
   orders: ChatOrderItem[];
+  recipe?: ChatRecipeItem;
   actions: ChatAction[];
   suggestions: string[];
 }
@@ -968,6 +991,7 @@ export interface ChatMessageUI {
   timestamp: string;
   products?: ChatProductItem[];
   orders?: ChatOrderItem[];
+  recipe?: ChatRecipeItem;
   actions?: ChatAction[];
   suggestions?: string[];
   isError?: boolean;
